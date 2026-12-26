@@ -38,8 +38,10 @@ static const struct file_operations test_proc_fops =
 
 static __init int test_proc_init(void)
 {
-   // write message in kernel message buffer
-   printk("secret data address:%p\n", &secret);      
+   // Write message in kernel message buffer.
+   // Since Linux 4.15, %p in printk no longer prints out the address,
+   // Changing %p to %px solves the problem.
+   printk("secret data address:%px\n", &secret);      
 
    secret_buffer = (char*)vmalloc(8);
 
