@@ -13,3 +13,4 @@
 *.xtr
 *.swp
 !**/Figs/*.pdf
+!manuals/vm/Ubuntu12_04_VM_Manual.pdf
